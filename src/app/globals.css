@@ -1,0 +1,350 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800;900&family=Syne:wght@700;800&display=swap');
+
+@import "tailwindcss";
+
+/* ─────────────────────────────────────────────
+   OOSI V4 — PREMIUM RED STREETWEAR FASHION SYSTEM
+   Base: #050505 | Surfaces: #0B0B0B, #111111 | Borders: #1A1A1A
+   Reds: #A11217 (Primary), #7A0F13 (Secondary), #540A0D (Dark Crimson)
+   Controlled Maximalism: 90% Dark, 10% Luxury Reds
+   ───────────────────────────────────────────── */
+
+:root {
+  --black:          #050505; /* Deep slate base */
+  --dark-100:       #0B0B0B; /* Surface */
+  --dark-200:       #111111; /* Card backgrounds */
+  --dark-300:       #1A1A1A; /* Borders */
+  
+  /* Text */
+  --text-primary:   #F2F2F2; /* Off-white */
+  --text-muted:     #8D8D8D; /* Neutral gray */
+  
+  /* Premium Campaign Reds */
+  --accent-red:     #A11217; /* Luxury Primary Red */
+  --accent-red-sec: #7A0F13; /* Secondary Red */
+  --accent-crimson: #540A0D; /* Dark Crimson */
+  --accent-yellow:  #E1FF00; /* Subtle utility highlight */
+  
+  --font-display-condensed: 'Bebas Neue', sans-serif;
+  --font-display-wide:      'Syne', sans-serif;
+  --font-sans:              'Inter', -apple-system, sans-serif;
+
+  --nav-height: 80px;
+}
+
+/* ─── RESET & BASE ─── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--black);
+  color: var(--text-primary);
+}
+
+body {
+  background-color: var(--black);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--black);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--accent-crimson);
+  border: 1px solid var(--black);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-red);
+}
+
+/* ─── SELECTION ─── */
+::selection {
+  background: var(--accent-red);
+  color: var(--text-primary);
+}
+
+/* ─── TYPOGRAPHY ─── */
+.font-display-condensed { font-family: var(--font-display-condensed); }
+.font-display-wide      { font-family: var(--font-display-wide); }
+.font-sans              { font-family: var(--font-sans); }
+
+.display-poster {
+  font-family: var(--font-display-condensed);
+  font-weight: 400;
+  font-size: clamp(64px, 12vw, 175px);
+  line-height: 0.8;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+.display-wide {
+  font-family: var(--font-display-wide);
+  font-weight: 800;
+  font-size: clamp(24px, 4.5vw, 56px);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+
+.display-lg {
+  font-family: var(--font-display-condensed);
+  font-weight: 400;
+  font-size: clamp(36px, 5vw, 68px);
+  line-height: 0.85;
+  text-transform: uppercase;
+}
+
+.label {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.label-accent {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-red);
+}
+
+/* ─── PREMIUM BLOCK BUTTONS ─── */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 18px 44px;
+  background: var(--accent-red);
+  color: var(--text-primary);
+  font-family: var(--font-display-condensed);
+  font-size: 18px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid var(--accent-red);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, transform 0.2s ease;
+}
+.btn-primary:hover {
+  background: var(--accent-red-sec);
+  border-color: var(--accent-red-sec);
+  transform: translateY(-1px);
+}
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 17px 44px;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: var(--font-display-condensed);
+  font-size: 17px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid var(--dark-300);
+  cursor: pointer;
+  transition: border-color 0.3s ease, background 0.3s ease, color 0.3s ease;
+}
+.btn-secondary:hover {
+  border-color: var(--accent-red);
+  background: rgba(161, 18, 23, 0.05);
+  color: var(--text-primary);
+}
+
+/* ─── CAMPAIGN DEPTH TEXTURES ─── */
+/* Distressed print overlay */
+.noise-overlay {
+  pointer-events: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 9999;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Vintage paper fiber overlay */
+.paper-texture {
+  position: relative;
+}
+.paper-texture::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.03;
+  z-index: 1;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='rough'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.04' numOctaves='4' result='noise'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='noise' scale='10'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23rough)' fill='%23fff'/%3E%3C/svg%3E");
+}
+
+/* Screenprint halftone dot grid */
+.halftone-overlay {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  opacity: 0.05;
+  background-image: radial-gradient(var(--text-primary) 1px, transparent 0);
+  background-size: 6px 6px;
+  z-index: 5;
+}
+
+/* Street poster collage background fragments */
+.poster-wall-depth {
+  background-image: 
+    radial-gradient(circle at 10% 20%, rgba(161, 18, 23, 0.03) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(84, 10, 13, 0.04) 0%, transparent 50%),
+    linear-gradient(180deg, var(--black) 0%, var(--dark-100) 100%);
+  position: relative;
+}
+
+/* ─── GRID SYSTEM ─── */
+.container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+@media (min-width: 768px) {
+  .container { padding: 0 48px; }
+}
+@media (min-width: 1280px) {
+  .container { padding: 0 80px; }
+}
+
+.section-pad {
+  padding: 100px 0;
+}
+@media (min-width: 768px) {
+  .section-pad { padding: 140px 0; }
+}
+
+/* ─── ANIMATIONS ─── */
+@keyframes rotateBadge {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+.rotate-seal {
+  animation: rotateBadge 20s linear infinite;
+}
+
+/* Needle Stitching Sweep keyframes */
+@keyframes stitchSweep {
+  0% { transform: scaleX(0); transform-origin: left; }
+  50% { transform: scaleX(1); transform-origin: left; }
+  50.1% { transform: scaleX(1); transform-origin: right; }
+  100% { transform: scaleX(0); transform-origin: right; }
+}
+.needle-stitch-line {
+  position: relative;
+}
+.needle-stitch-line::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--accent-red);
+  animation: stitchSweep 3.5s cubic-bezier(0.77, 0, 0.175, 1) infinite;
+}
+
+/* Spotlight glow circle */
+.spotlight-glow {
+  position: relative;
+}
+.spotlight-glow::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  background: radial-gradient(600px circle at var(--x, 0px) var(--y, 0px), rgba(161, 18, 23, 0.08), transparent 40%);
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.spotlight-glow:hover::before {
+  opacity: 1;
+}
+
+/* Card offset shadow border overlap */
+.card-poster-offset {
+  position: relative;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.card-poster-offset::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--accent-red);
+  z-index: -1;
+  transform: translate(0px, 0px);
+  opacity: 0;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
+}
+.card-poster-offset:hover {
+  transform: translate(-6px, -6px);
+}
+.card-poster-offset:hover::after {
+  transform: translate(6px, 6px);
+  opacity: 0.8;
+}
+
+/* Image Zoom */
+.img-zoom {
+  overflow: hidden;
+  position: relative;
+}
+.img-zoom img, .img-zoom svg {
+  transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.img-zoom:hover img, .img-zoom:hover svg {
+  transform: scale(1.04);
+}
+
+/* ─── SEAMLESS MARQUEE SYSTEM ─── */
+@keyframes scrollMarquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-33.3333%); }
+}
+.marquee-wrapper {
+  display: flex;
+  overflow: hidden;
+  width: 100%;
+}
+.marquee-track-seamless {
+  display: flex;
+  width: max-content;
+  animation: scrollMarquee 25s linear infinite;
+  will-change: transform;
+}
+.marquee-track-seamless:hover {
+  animation-play-state: paused;
+}
